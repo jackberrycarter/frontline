@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRONTLINE — 16-Bit Arcade Run &amp; Gun</title>
+  <meta name="description" content="Frontline is a playable 16-bit Contra-style arcade run-and-gun game built for the browser with 3 stages, 3 multi-phase bosses, 5 weapons, 2-player local co-op, and full PS5/Xbox controller support." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="cabinet">
+    <!-- Extra-Large High-Contrast Arcade HUD Bar -->
+    <header class="hud-bar">
+      <div class="hud-player p1">
+        <div class="hud-tag p1-tag">P1</div>
+        <div class="hud-metric" id="hud-p1-lives">x3</div>
+        <div class="hud-hearts" id="hud-p1-hp"><span class="heart on">♥</span><span class="heart on">♥</span><span class="heart on">♥</span></div>
+        <div class="hud-weps" id="hud-p1-wep"><span class="wep-pill active">R RIFLE</span></div>
+        <div class="hud-score" id="hud-p1-score">000000</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stage" id="hud-stage">STAGE 1: EMERALD JUNGLE</div>
+        <div class="boss-bar hidden" id="hud-boss-bar">
+          <span class="boss-name" id="hud-boss-name">BOSS</span>
+          <div class="boss-track"><div class="boss-fill" id="hud-boss-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-player p2 hidden" id="hud-p2-block">
+        <div class="hud-tag p2-tag">P2</div>
+        <div class="hud-metric" id="hud-p2-lives">x3</div>
+        <div class="hud-hearts" id="hud-p2-hp"></div>
+        <div class="hud-weps" id="hud-p2-wep"></div>
+      </div>
+    </header>
+
+    <!-- Crisp 16:9 Widescreen Pixel-Art Playfield -->
+    <main class="stage-wrap" id="stage-wrap">
+      <canvas id="game-canvas" width="480" height="270"></canvas>
+      <div class="crt-layer" aria-hidden="true"></div>
+      <div class="overlay visible" id="screen-overlay"></div>
+    </main>
+
+    <!-- Readable Arcade Control Strip -->
+    <footer class="control-bar">
+      <div class="quick-hint">
+        <span><strong>MOVE/AIM:</strong> WASD / Arrows</span>
+        <span><strong>SHOOT:</strong> Z / Space</span>
+        <span><strong>JUMP:</strong> X / K</span>
+        <span><strong>LOCK AIM:</strong> Shift / C</span>
+        <span><strong>SWAP:</strong> Q / V</span>
+      </div>
+      <div class="utility-btns">
+        <span class="pad-pill" id="pad-status">KEYBOARD + GAMEPAD</span>
+        <button class="util-btn" id="btn-controls">CONTROLS</button>
+        <button class="util-btn" id="btn-pause">PAUSE</button>
+        <button class="util-btn" id="btn-crt">CRT: OFF</button>
+        <button class="util-btn" id="btn-mute">SOUND: ON</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
